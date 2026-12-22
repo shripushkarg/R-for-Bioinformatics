@@ -1,9 +1,24 @@
-reference_report.html - This is the completed “report” of the assignment. You will be endeavoring to replicate this while completing the assignment, with some room for creative differences in elements like plotting.
+# R for Bioinformatics
 
-main.R - This is the main R script in the assignment, where you will be doing a lot of your programming. This script contains function definitions and descriptions, but with functions that are empty. Complete the functions as described in the script and ensure they pass the tests.
+Coursework from [BF591 at Boston University](https://bu-bioinfo.github.io/r-for-biological-sciences/), working up from base R to differential expression and Shiny.
 
-README.md - Every repository should have a README. Usually it contains useful information about installation, usage, and licensing. In this case, it will have helpful links back to assignment instructions.
+| Folder | Topics |
+|---|---|
+| [`base-r`](base-r) | Vectors, matrices, writing functions |
+| [`tidyverse-basics`](tidyverse-basics) | Reading, reshaping and summarizing expression data and metadata |
+| [`bioinformatics-basics`](bioinformatics-basics) | Microarray filtering, mapping probes to gene symbols, plotting |
+| [`data-science-basics`](data-science-basics) | PCA, biplots, heatmaps |
+| [`counts-data`](counts-data) | RNA-seq counts: filtering, library size, CPM and DESeq2 normalization |
+| [`diff-expr-part1`](diff-expr-part1) | DESeq2, volcano plots, gene set enrichment with fgsea |
+| [`diff-expr-part2`](diff-expr-part2) | Comparing DESeq2, edgeR and limma |
+| [`rshiny`](rshiny) | An interactive volcano plot app |
 
-report.Rmd - Another empty file, this markdown script will source() your main.R script, loading the functions into its environment. There will be empty code blocks throughout this document, use the functions you developed in main.R to replicate the figures or match the captions seen in finalized_report.pdf.
+In each folder, `main.R` has the functions, `report.Rmd` uses them, and `test_main.R` checks them. (`rshiny` has `app.R` and `test_app.R`.) The assignment structure and tests were written by the course staff.
 
-test_main.R - This is a completed testing script produced by us to help you quickly determine how will your code is running. This file sources your main.R file, meaning it runs it to completion and stores any functions and variables in the active environment. It then runs tests to ensure your functions are working in a predictable way. Tests are incredibly valuable tools, and potentially one of the strongest in a programmer’s toolkit.
+To run the tests, open R in a folder and use:
+
+```r
+testthat::test_file("test_main.R")
+```
+
+For a fuller Shiny app, see [mRNA-Seq-Shiny-Visualization](https://github.com/shripushkarg/mRNA-Seq-Shiny-Visualization).
